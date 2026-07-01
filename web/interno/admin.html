@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Panel Administrador | Chifa Cantón</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="../assets/css/interno.css">
+    </head>
+    <body class="admin-page">
+        <div class="admin-layout">
+            <aside class="admin-sidebar">
+                <a href="../index.html" class="admin-logo">
+                    <span class="mini-mark">酒房<br>家宴</span>
+                    <strong>Chifa Cantón</strong>
+                </a>
+                <nav class="admin-menu" id="adminMenu">
+                    <button class="menu-item active" data-section="resumen"><span>⌂</span> Resumen</button>
+                    <button class="menu-item" data-section="pedidos"><span>▣</span> Pedidos</button>
+                    <button class="menu-item" data-section="ventas"><span>⌁</span> Ventas</button>
+                    <button class="menu-item" data-section="reportes"><span>□</span> Reportes</button>
+                    <button class="menu-item" data-section="usuarios"><span>⚙</span> Usuarios y Roles</button>
+                    <button class="menu-item logout" id="btnSalir"><span>⇠</span> Salir</button>
+                </nav>
+            </aside>
+
+            <main class="admin-main">
+                <header class="admin-header">
+                    <div>
+                        <h1 id="tituloBienvenida">¡Bienvenido!</h1>
+                        <p id="subtituloRol">Panel administrador</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-light border" id="btnActualizar">⟳ Actualizar</button>
+                        <input type="date" id="fechaActual" class="form-control form-control-sm date-control" readonly>
+                    </div>
+                </header>
+
+                <section id="resumen" class="admin-section active-section">
+                    <div class="metric-grid" id="metricGrid"></div>
+
+                    <div class="filter-card mt-3">
+                        <h2>Filtros de Ventas y Pedidos</h2>
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-2">
+                                <label>Fecha inicial</label>
+                                <input type="date" class="form-control" id="filtroInicioResumen">
+                            </div>
+                            <div class="col-md-2">
+                                <label>Fecha final</label>
+                                <input type="date" class="form-control" id="filtroFinResumen">
+                            </div>
+                            <div class="col-md-2">
+                                <label>Tipo de pedido</label>
+                                <select class="form-select" id="filtroTipoResumen">
+                                    <option value="TODOS">Todos</option>
+                                    <option value="DELIVERY">Delivery</option>
+                                    <option value="RECOJO">Recojo</option>
+                                    <option value="MESA">Mesa</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label>Método pago</label>
+                                <select class="form-select" id="filtroMetodoResumen">
+                                    <option value="TODOS">Todos</option>
+                                    <option value="EFECTIVO">Efectivo</option>
+                                    <option value="TARJETA">Tarjeta</option>
+                                    <option value="YAPE">Yape</option>
+                                    <option value="PLIN">Plin</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label>Estado pedido</label>
+                                <select class="form-select" id="filtroEstadoResumen">
+                                    <option value="TODOS">Todos</option>
+                                    <option value="PENDIENTE">Pendiente</option>
+                                    <option value="PREPARANDO">Preparando</option>
+                                    <option value="LISTO">Listo</option>
+                                    <option value="EN_REPARTO">En reparto</option>
+                                    <option value="ENTREGADO">Entregado</option>
+                                    <option value="CANCELADO">Cancelado</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-grid">
+                                <button class="btn btn-danger" id="btnAplicarFiltrosResumen">🔎 Aplicar filtros</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-lg-5">
+                            <div class="panel-card chart-card">
+                                <h2>Ventas por día (S/)</h2>
+                                <canvas id="chartVentasDia"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="panel-card chart-card">
+                                <h2>Pedidos por canal</h2>
+                                <canvas id="chartCanal"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="panel-card report-card">
+                                <h2>Generar reportes</h2>
+                                <button data-section="reportes" class="report-link section-shortcut">Productos más vendidos</button>
+                                <button data-section="reportes" class="report-link section-shortcut">Pedidos por canal</button>
+                                <button data-section="ventas" class="report-link section-shortcut">Métodos de pago</button>
+                                <button data-section="reportes" class="report-link section-shortcut">Pedidos cancelados</button>
+                                <button class="btn btn-danger w-100 mt-2" id="btnExportarResumen">Exportar / Imprimir</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-lg-8">
+                            <div class="panel-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h2>Estado actual de pedidos recientes</h2>
+                                    <span class="small-muted" id="contadorPedidosRecientes"></span>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-sm align-middle admin-table">
+                                        <thead><tr><th>#</th><th>Cliente</th><th>Canal</th><th>Estado</th><th>Pago</th><th>Total</th><th>Hora</th></tr></thead>
+                                        <tbody id="tbodyPedidosRecientes"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="panel-card user-actions-card">
+                                <h2>Usuarios y Roles</h2>
+                                <button data-section="usuarios" class="user-action section-shortcut"><span>＋</span><div><strong>Crear usuario</strong><small>Registrar usuarios internos</small></div></button>
+                                <button data-section="usuarios" class="user-action section-shortcut"><span>🛡</span><div><strong>Modificar rol</strong><small>Asignar permisos a usuarios</small></div></button>
+                                <button data-section="usuarios" class="user-action section-shortcut"><span>●</span><div><strong>Activar / Desactivar</strong><small>Gestionar estado de usuarios</small></div></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="pedidos" class="admin-section">
+                    <div class="section-title-row">
+                        <div><h2>Pedidos</h2><p>Consulta los pedidos registrados en la base de datos.</p></div>
+                        <button class="btn btn-outline-danger" id="btnRecargarPedidos">Actualizar pedidos</button>
+                    </div>
+                    <div class="filter-card">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-2"><label>Fecha inicial</label><input type="date" class="form-control" id="filtroInicioPedidos"></div>
+                            <div class="col-md-2"><label>Fecha final</label><input type="date" class="form-control" id="filtroFinPedidos"></div>
+                            <div class="col-md-2"><label>Tipo</label><select class="form-select" id="filtroTipoPedidos"><option value="TODOS">Todos</option><option value="DELIVERY">Delivery</option><option value="RECOJO">Recojo</option><option value="MESA">Mesa</option></select></div>
+                            <div class="col-md-2"><label>Método pago</label><select class="form-select" id="filtroMetodoPedidos"><option value="TODOS">Todos</option><option value="EFECTIVO">Efectivo</option><option value="TARJETA">Tarjeta</option><option value="YAPE">Yape</option><option value="PLIN">Plin</option></select></div>
+                            <div class="col-md-2"><label>Estado</label><select class="form-select" id="filtroEstadoPedidos"><option value="TODOS">Todos</option><option value="PENDIENTE">Pendiente</option><option value="PREPARANDO">Preparando</option><option value="LISTO">Listo</option><option value="EN_REPARTO">En reparto</option><option value="ENTREGADO">Entregado</option><option value="CANCELADO">Cancelado</option></select></div>
+                            <div class="col-md-2 d-grid"><button class="btn btn-danger" id="btnAplicarFiltrosPedidos">Aplicar</button></div>
+                        </div>
+                    </div>
+                    <div class="panel-card mt-3">
+                        <div class="table-responsive">
+                            <table class="table table-sm admin-table align-middle">
+                                <thead><tr><th>#</th><th>Cliente</th><th>Tipo</th><th>Total</th><th>Estado</th><th>Pago</th><th>Método</th><th>Fecha</th><th>Observación</th></tr></thead>
+                                <tbody id="tbodyPedidos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="ventas" class="admin-section">
+                    <div class="section-title-row">
+                        <div><h2>Ventas</h2><p>Ventas generadas desde boletas internas registradas.</p></div>
+                        <button class="btn btn-outline-danger" id="btnRecargarVentas">Actualizar ventas</button>
+                    </div>
+                    <div class="metric-grid compact" id="metricVentas"></div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-lg-4"><div class="panel-card chart-card"><h2>Métodos de pago</h2><canvas id="chartMetodosPago"></canvas></div></div>
+                        <div class="col-lg-8"><div class="panel-card"><div class="table-responsive"><table class="table table-sm admin-table"><thead><tr><th>Boleta</th><th>Pedido</th><th>Cliente</th><th>Método</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody id="tbodyVentas"></tbody></table></div></div></div>
+                    </div>
+                </section>
+
+                <section id="reportes" class="admin-section">
+                    <div class="section-title-row">
+                        <div><h2>Reportes</h2><p>Indicadores calculados con pedidos, detalles, productos y boletas.</p></div>
+                        <button class="btn btn-danger" id="btnImprimirReportes">Exportar / Imprimir</button>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-lg-6"><div class="panel-card"><h2>Productos más vendidos</h2><div id="listaProductosVendidos"></div></div></div>
+                        <div class="col-lg-6"><div class="panel-card"><h2>Pedidos por estado</h2><div id="listaPedidosEstado"></div></div></div>
+                        <div class="col-lg-6"><div class="panel-card"><h2>Métodos de pago</h2><div id="listaMetodosPago"></div></div></div>
+                        <div class="col-lg-6"><div class="panel-card"><h2>Pedidos cancelados</h2><div id="listaPedidosCancelados"></div></div></div>
+                    </div>
+                </section>
+
+                <section id="usuarios" class="admin-section">
+                    <div class="section-title-row">
+                        <div><h2>Usuarios y Roles</h2><p>Solo el administrador puede registrar y modificar usuarios internos.</p></div>
+                        <button class="btn btn-danger" id="btnNuevoUsuario" data-bs-toggle="modal" data-bs-target="#usuarioModal">Crear usuario</button>
+                    </div>
+                    <div class="panel-card">
+                        <div id="usuarioAlert" class="alert d-none" role="alert"></div>
+                        <div class="table-responsive">
+                            <table class="table table-sm admin-table align-middle">
+                                <thead><tr><th>ID</th><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Fecha registro</th><th>Acciones</th></tr></thead>
+                                <tbody id="tbodyUsuarios"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div class="modal fade" id="usuarioModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form class="modal-content" id="formUsuario">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="usuarioModalTitle">Crear usuario</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="idUsuarioForm">
+                        <div class="mb-3"><label class="form-label">Nombre completo</label><input type="text" id="nombresCompletosForm" class="form-control" required></div>
+                        <div class="mb-3"><label class="form-label">Nombre de usuario</label><input type="text" id="nombreUsuarioForm" class="form-control" required></div>
+                        <div class="mb-3"><label class="form-label">Contraseña</label><input type="password" id="contrasenaForm" class="form-control"><small class="text-muted" id="passwordHint">Mínimo 6 caracteres.</small></div>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label">Rol</label><select id="rolForm" class="form-select" required><option value="ADMINISTRADOR">Administrador</option><option value="CAJERO">Cajero</option><option value="MESERO">Mesero</option><option value="COCINA">Cocina</option><option value="REPARTIDOR">Repartidor</option><option value="SISTEMAS">Sistemas</option></select></div>
+                            <div class="col-md-6"><label class="form-label">Estado</label><select id="estadoForm" class="form-select" required><option value="ACTIVO">Activo</option><option value="INACTIVO">Inactivo</option></select></div>
+                        </div>
+                        <div id="modalAlert" class="alert d-none mt-3 mb-0" role="alert"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-danger">Guardar usuario</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../assets/js/interno-admin.js"></script>
+    </body>
+</html>

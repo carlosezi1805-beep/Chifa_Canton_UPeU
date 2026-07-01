@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chifa Cantón | Pedidos y Reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/cliente.css?v=phone1">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark chifa-navbar sticky-top">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio" data-view-link="inicio">
+        <span class="brand-seal">酒房<br>客家</span>
+        <span class="brand-text">Chifa <strong>Cantón</strong></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#inicio" data-view-link="inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu" data-view-link="menu">Menú</a></li>
+          <li class="nav-item"><a class="nav-link" href="#estado" data-view-link="estado">Estado del pedido</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reservar" data-view-link="reservar">Reservar mesa</a></li>
+          <li class="nav-item ms-lg-2">
+            <button class="btn btn-chifa-outline position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+              <i class="bi bi-bag-heart"></i> Carrito
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" id="cartCount">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="view active" id="view-inicio">
+      <section class="hero-section position-relative overflow-hidden">
+        <div class="hero-overlay"></div>
+        <div class="container-xl position-relative py-5">
+          <div class="row min-vh-75 align-items-center py-5">
+            <div class="col-lg-7 col-xl-6">
+              <span class="eyebrow"><i class="bi bi-dash-lg"></i> SABOR ORIENTAL EN TARAPOTO</span>
+              <h1 class="display-3 hero-title mt-3">El sabor oriental que llega a tu mesa</h1>
+              <p class="lead text-soft mt-3 mb-4">Consulta el menú, arma tu pedido y registra delivery o recojo desde la web pública de Chifa Cantón.</p>
+              <div class="d-flex flex-column flex-sm-row gap-3">
+                <a href="#menu" class="btn btn-chifa btn-lg" data-view-link="menu"><i class="bi bi-bowl-hot"></i> Ver menú</a>
+                <a href="#reservar" class="btn btn-chifa-outline btn-lg" data-view-link="reservar"><i class="bi bi-calendar2-check"></i> Reservar mesa</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container-xl py-5">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <i class="bi bi-cart-check"></i>
+              <h3>Pedido web</h3>
+              <p>El cliente selecciona productos, cantidades, tipo de atención y datos de contacto.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <i class="bi bi-credit-card-2-front"></i>
+              <h3>Pago registrado</h3>
+              <p>Efectivo, Yape o tarjeta se registran manualmente. No hay pasarela real en esta versión.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card h-100">
+              <i class="bi bi-calendar-heart"></i>
+              <h3>Reservas</h3>
+              <p>La solicitud de reserva queda pendiente para que recepción la confirme internamente.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container-xl pb-5">
+        <div class="section-heading text-center mb-4">
+          <span class="eyebrow justify-content-center"><i class="bi bi-dash-lg"></i> FAVORITOS</span>
+          <h2>Platos destacados</h2>
+        </div>
+        <div class="row g-4" id="featuredGrid"></div>
+      </section>
+    </section>
+
+    <section class="view" id="view-menu">
+      <div class="page-hero small-page-hero">
+        <div class="container-xl position-relative py-5">
+          <span class="eyebrow"><i class="bi bi-dash-lg"></i> MENÚ DIGITAL</span>
+          <h1 class="page-title mt-2">Elige tus favoritos</h1>
+          <p class="text-soft mb-0">Productos cargados desde <strong>ProductoController</strong>.</p>
+        </div>
+      </div>
+
+      <section class="container-xl py-5">
+        <div class="row g-4">
+          <div class="col-lg-8 col-xl-9">
+            <div class="menu-tools card-glass p-3 p-md-4 mb-4">
+              <div class="row g-3 align-items-center">
+                <div class="col-md-7">
+                  <div class="input-group chifa-input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="search" class="form-control" id="searchInput" placeholder="Buscar producto o categoría...">
+                  </div>
+                </div>
+                <div class="col-md-5">
+                  <select id="categorySelect" class="form-select chifa-select">
+                    <option value="todos">Todas las categorías</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div id="productsStatus" class="alert alert-dark border-chifa d-none"></div>
+            <div class="row g-4" id="productsGrid"></div>
+          </div>
+
+          <div class="col-lg-4 col-xl-3 d-none d-lg-block">
+            <div class="cart-sticky card-glass p-3">
+              <h5 class="fw-bold mb-3"><i class="bi bi-bag-heart text-warning"></i> Mi pedido</h5>
+              <div id="cartMini"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="view-checkout">
+      <div class="page-hero small-page-hero">
+        <div class="container-xl position-relative py-5">
+          <span class="eyebrow"><i class="bi bi-dash-lg"></i> FINALIZAR PEDIDO</span>
+          <h1 class="page-title mt-2">Datos del cliente</h1>
+          <p class="text-soft mb-0">Se registrará el cliente y luego el pedido con sus detalles en una sola operación.</p>
+        </div>
+      </div>
+
+      <section class="container-xl py-5">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <form id="checkoutForm" class="card-glass p-4" novalidate>
+              <h3 class="form-title mb-3">Información de contacto</h3>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nombres *</label>
+                  <input type="text" class="form-control chifa-control" id="clienteNombres" placeholder="Ej. María">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Apellidos *</label>
+                  <input type="text" class="form-control chifa-control" id="clienteApellidos" placeholder="Ej. López Ramírez">
+                </div>
+                <div class="col-md-5">
+                  <label class="form-label">Tipo documento *</label>
+                  <select class="form-select chifa-control" id="clienteTipoDoc">
+                    <option value="DNI" selected>DNI</option>
+                    <option value="RUC">RUC</option>
+                    <option value="CARNET">Carnet</option>
+                    <option value="PASAPORTE">Pasaporte</option>
+                  </select>
+                </div>
+                <div class="col-md-7">
+                  <label class="form-label">N° documento *</label>
+                  <input type="text" class="form-control chifa-control" id="clienteDocumento" placeholder="Ej. 70011223">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Teléfono *</label>
+                  <div class="input-group phone-input-group">
+                    <select class="form-select chifa-control phone-code-select" id="clienteCodigoTelefono" aria-label="Código de país">
+                      <option value="+51" data-digits="9" selected>🇵🇪 +51 Perú</option>
+                      <option value="+57" data-digits="10">🇨🇴 +57 Colombia</option>
+                      <option value="+593" data-digits="9">🇪🇨 +593 Ecuador</option>
+                      <option value="+591" data-digits="8">🇧🇴 +591 Bolivia</option>
+                      <option value="+56" data-digits="9">🇨🇱 +56 Chile</option>
+                      <option value="+54" data-digits="10">🇦🇷 +54 Argentina</option>
+                      <option value="+1" data-digits="10">🇺🇸 +1 EE.UU.</option>
+                      <option value="+62" data-min="9" data-max="12">🇮🇩 +62 Indonesia</option>
+                    </select>
+                    <input type="tel" class="form-control chifa-control" id="clienteTelefono" placeholder="947735057">
+                  </div>
+                  <div class="form-text text-soft small">Selecciona el código del país y escribe solo el número.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Correo</label>
+                  <input type="email" class="form-control chifa-control" id="clienteEmail" placeholder="cliente@gmail.com">
+                </div>
+              </div>
+
+              <hr class="chifa-separator">
+
+              <h3 class="form-title mb-3">Entrega y pago</h3>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Tipo de atención *</label>
+                  <select class="form-select chifa-control" id="tipoAtencion">
+                    <option value="DELIVERY" selected>Delivery</option>
+                    <option value="RECOJO">Recojo en tienda</option>
+                  </select>
+                </div>
+                <div class="col-md-6" id="metodoPagoBox">
+                  <label class="form-label">Método de pago *</label>
+                  <select class="form-select chifa-control" id="metodoPago">
+                    <option value="EFECTIVO" selected>Efectivo</option>
+                    <option value="YAPE">Yape registrado manualmente</option>
+                    <option value="TARJETA">Tarjeta registrada manualmente</option>
+                  </select>
+                </div>
+                <div class="col-12" id="direccionBox">
+                  <label class="form-label">Dirección para delivery *</label>
+                  <input type="text" class="form-control chifa-control" id="clienteDireccion" placeholder="Jr., avenida, referencia...">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Observación</label>
+                  <textarea class="form-control chifa-control" id="observacionPedido" rows="3" placeholder="Ej. Sin cebolla, llamar al llegar..."></textarea>
+                </div>
+              </div>
+
+              <div class="alert alert-danger mt-4 d-none" id="checkoutError"></div>
+              <button type="submit" class="btn btn-chifa btn-lg w-100 mt-4" id="btnFinalizarPedido">
+                <i class="bi bi-check-circle"></i> Registrar pedido
+              </button>
+              <button type="button" class="btn btn-chifa-outline w-100 mt-3" data-view-link="menu">
+                <i class="bi bi-arrow-left"></i> Volver al menú
+              </button>
+            </form>
+          </div>
+          <div class="col-lg-5">
+            <div class="card-glass p-4 cart-sticky">
+              <h4 class="fw-bold mb-3">Resumen</h4>
+              <div id="checkoutCart"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="view-reservar">
+      <div class="page-hero reserve-hero">
+        <div class="container-xl position-relative py-5">
+          <span class="eyebrow"><i class="bi bi-dash-lg"></i> RESERVAS</span>
+          <h1 class="page-title mt-2">Reserva tu mesa</h1>
+          <p class="text-soft mb-0">La reserva se registra como <strong>PENDIENTE</strong> para que recepción la confirme.</p>
+        </div>
+      </div>
+
+      <section class="container-xl py-5">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="reserve-info card-glass p-4 h-100">
+              <h2>Vive la experiencia Cantón</h2>
+              <p class="text-soft">Atención todos los días de 11:00 a.m. a 11:00 p.m. en Tarapoto.</p>
+              <div class="info-line"><i class="bi bi-geo-alt"></i><span>Jr. Lima 123, Tarapoto</span></div>
+              <div class="info-line"><i class="bi bi-telephone"></i><span>+51 947 735 057</span></div>
+              <div class="info-line"><i class="bi bi-clock"></i><span>11:00 a.m. - 11:00 p.m.</span></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form id="reserveForm" class="card-glass p-4" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nombre completo *</label>
+                  <input type="text" class="form-control chifa-control" id="reservaNombre" placeholder="Nombre y apellidos">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Teléfono *</label>
+                  <div class="input-group phone-input-group">
+                    <select class="form-select chifa-control phone-code-select" id="reservaCodigoTelefono" aria-label="Código de país">
+                      <option value="+51" data-digits="9" selected>🇵🇪 +51 Perú</option>
+                      <option value="+57" data-digits="10">🇨🇴 +57 Colombia</option>
+                      <option value="+593" data-digits="9">🇪🇨 +593 Ecuador</option>
+                      <option value="+591" data-digits="8">🇧🇴 +591 Bolivia</option>
+                      <option value="+56" data-digits="9">🇨🇱 +56 Chile</option>
+                      <option value="+54" data-digits="10">🇦🇷 +54 Argentina</option>
+                      <option value="+1" data-digits="10">🇺🇸 +1 EE.UU.</option>
+                      <option value="+62" data-min="9" data-max="12">🇮🇩 +62 Indonesia</option>
+                    </select>
+                    <input type="tel" class="form-control chifa-control" id="reservaTelefono" placeholder="947735057">
+                  </div>
+                  <div class="form-text text-soft small">Selecciona el código del país y escribe solo el número.</div>
+                </div>
+                <div class="col-md-5">
+                  <label class="form-label">Tipo documento *</label>
+                  <select class="form-select chifa-control" id="reservaTipoDoc">
+                    <option value="DNI" selected>DNI</option>
+                    <option value="RUC">RUC</option>
+                    <option value="CARNET">Carnet</option>
+                    <option value="PASAPORTE">Pasaporte</option>
+                  </select>
+                </div>
+                <div class="col-md-7">
+                  <label class="form-label">N° documento *</label>
+                  <input type="text" class="form-control chifa-control" id="reservaDocumento" placeholder="Ej. 70011223">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Fecha *</label>
+                  <input type="date" class="form-control chifa-control" id="reservaFecha">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Hora *</label>
+                  <select class="form-select chifa-control" id="reservaHora">
+                    <option value="" selected disabled>Selecciona hora...</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="11:30 AM">11:30 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="12:30 PM">12:30 PM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                    <option value="01:30 PM">01:30 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="02:30 PM">02:30 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="03:30 PM">03:30 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                    <option value="04:30 PM">04:30 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                    <option value="05:30 PM">05:30 PM</option>
+                    <option value="06:00 PM">06:00 PM</option>
+                    <option value="06:30 PM">06:30 PM</option>
+                    <option value="07:00 PM">07:00 PM</option>
+                    <option value="07:30 PM">07:30 PM</option>
+                    <option value="08:00 PM">08:00 PM</option>
+                    <option value="08:30 PM">08:30 PM</option>
+                    <option value="09:00 PM">09:00 PM</option>
+                    <option value="09:30 PM">09:30 PM</option>
+                    <option value="10:00 PM">10:00 PM</option>
+                    <option value="10:30 PM">10:30 PM</option>
+                    <option value="11:00 PM">11:00 PM</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Cantidad de personas *</label>
+                  <select class="form-select chifa-control" id="reservaPersonas">
+                    <option value="" selected disabled>Selecciona...</option>
+                    <option value="1">1 persona</option>
+                    <option value="2">2 personas</option>
+                    <option value="3">3 personas</option>
+                    <option value="4">4 personas</option>
+                    <option value="5">5 personas</option>
+                    <option value="6">6 personas</option>
+                    <option value="8">8 o más personas</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Correo opcional</label>
+                  <input type="email" class="form-control chifa-control" id="reservaEmail" placeholder="cliente@gmail.com">
+                </div>
+              </div>
+              <div class="alert alert-danger mt-4 d-none" id="reserveError"></div>
+              <button type="submit" class="btn btn-chifa btn-lg w-100 mt-4" id="btnReservar">
+                <i class="bi bi-calendar2-check"></i> Registrar reserva
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+
+
+    <section class="view" id="view-estado">
+      <div class="page-hero status-hero">
+        <div class="container-xl position-relative py-5">
+          <span class="eyebrow"><i class="bi bi-dash-lg"></i> SEGUIMIENTO WEB</span>
+          <h1 class="page-title mt-2">Estado de tu pedido</h1>
+          <p class="text-soft mb-0">Esta vista muestra únicamente el pedido que acabas de registrar desde este navegador.</p>
+        </div>
+      </div>
+
+      <section class="container-xl py-5">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-4">
+            <div class="card-glass p-4 status-search-card">
+              <h3 class="form-title mb-3">Mi último pedido</h3>
+              <p class="text-soft small mb-3">Por seguridad, ya no se busca por ID manualmente. El sistema consulta solo el pedido generado al finalizar tu compra y valida tus datos de cliente.</p>
+              <input type="hidden" id="estadoPedidoId">
+              <button type="button" class="btn btn-chifa-outline w-100 mt-3" id="btnActualizarEstado">
+                <i class="bi bi-arrow-clockwise"></i> Actualizar estado
+              </button>
+              <a class="btn btn-chifa-outline w-100 mt-3" href="#menu" data-view-link="menu">
+                <i class="bi bi-bag-plus"></i> Hacer un pedido
+              </a>
+              <div class="alert alert-danger mt-3 d-none" id="estadoError"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="card-glass p-4 p-md-5" id="estadoPanel">
+              <div class="text-center text-soft py-5">
+                <i class="bi bi-receipt-cutoff fs-1 d-block mb-3 text-warning"></i>
+                Aún no hay un pedido reciente para consultar. Registra un pedido y luego usa el botón “Ver estado de mi pedido”.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="view-confirmacion">
+      <section class="container-xl py-5">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 col-xl-7">
+            <div class="confirm-card text-center p-4 p-md-5">
+              <div class="confirm-icon"><i class="bi bi-check2"></i></div>
+              <h1 id="confirmTitle">Registro realizado</h1>
+              <p class="text-soft" id="confirmMessage">La operación fue registrada correctamente.</p>
+              <div class="confirm-summary text-start mt-4" id="confirmSummary"></div>
+              <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mt-4">
+                <button type="button" class="btn btn-chifa d-none" id="btnVerEstadoPedido"><i class="bi bi-truck"></i> Ver estado de mi pedido</button>
+                <a class="btn btn-chifa-outline" href="#inicio" data-view-link="inicio"><i class="bi bi-house"></i> Inicio</a>
+                <a class="btn btn-chifa-outline" href="#menu" data-view-link="menu"><i class="bi bi-bowl-hot"></i> Seguir viendo menú</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="offcanvas offcanvas-end text-bg-dark cart-panel" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="cartOffcanvasLabel"><i class="bi bi-bag-heart text-warning"></i> Mi pedido</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body" id="cartOffcanvasBody"></div>
+  </div>
+
+
+  <a class="whatsapp-float" href="https://wa.me/51947735057" target="_blank" rel="noopener" aria-label="Escribir al WhatsApp de Chifa Cantón">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastText">Listo</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer py-4">
+    <div class="container-xl d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 Chifa Cantón</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/cliente.js?v=phone1"></script>
+</body>
+</html>

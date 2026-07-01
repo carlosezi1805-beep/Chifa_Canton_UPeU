@@ -1,0 +1,21 @@
+.bg-info{
+    background-color: #b3001b !important;
+}
+.nav-link,.navbar-brand{
+    color:#f8c200 !important;
+}
+.nav-link:hover,.navbar-brand:hover{
+    color:#fff !important;
+}
+.btn-outline-success{
+    border-color: #b3001b !important;
+    color:#fff !important;
+}
+.btn-outline-success:hover{
+    background-color: #b3001b !important;
+    color: #fff !important;
+}
+.card-header{
+    background-color: #1a1a1a !important;
+    color: #fff !important;
+}

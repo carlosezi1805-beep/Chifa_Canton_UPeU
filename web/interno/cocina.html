@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Cocina | Chifa Cantón</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/interno.css">
+</head>
+<body class="admin-page" data-panel="cocina">
+<div class="admin-layout">
+  <aside class="admin-sidebar"><a href="../index.html" class="admin-logo"><span class="mini-mark">酒房<br>家宴</span><strong>Chifa Cantón</strong></a><nav class="admin-menu"><button class="menu-item active"><span>♨</span> Comandas</button><button class="menu-item logout" id="btnSalir"><span>⇠</span> Salir</button></nav></aside>
+  <main class="admin-main">
+    <header class="admin-header"><div><h1>Panel de Cocina</h1><p>Recepción y preparación de comandas</p></div><div class="header-actions"><button class="btn btn-light border" id="btnActualizar">⟳ Actualizar</button><span class="user-pill"><b data-user-name>Usuario</b><small data-user-role>COCINA</small></span></div></header>
+    <div id="panelMensaje" class="alert d-none"></div>
+    <div class="metric-grid four" id="metricasCocina"></div>
+    <div class="row g-3 mt-2"><div class="col-xl-8"><div class="panel-card"><h2>Comandas priorizadas por orden de llegada</h2><div class="table-responsive"><table class="table admin-table"><thead><tr><th>Prioridad</th><th>ID Pedido</th><th>Origen</th><th>Hora</th><th>Productos</th><th>Observación</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="tablaCocina"></tbody></table></div><p class="small-muted mt-2 mb-0">La prioridad se ordena por fecha de registro del pedido.</p></div></div>
+      <div class="col-xl-4"><div class="panel-card sticky-detail"><h2>Detalle de la comanda seleccionada</h2><div id="detalleCocina" class="small-muted">Selecciona una comanda.</div><div class="d-grid gap-2 mt-3"><button class="btn btn-success" id="btnIniciarPreparacion">Iniciar preparación</button><button class="btn btn-danger" id="btnMarcarListo">Marcar como listo</button></div></div></div></div>
+  </main>
+</div>
+<script src="../assets/js/interno-paneles.js"></script>
+</body>
+</html>
